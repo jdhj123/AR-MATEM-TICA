@@ -1,0 +1,61 @@
+Aquí tienes el prompt modificado e integrado con el nuevo requisito. He añadido una nueva sección llamada **"Anotaciones Virtuales Flotantes (UI Espacial)"** y adaptado la lógica de JavaScript para que las etiquetas se actualicen, posicionen y orienten correctamente en el espacio 3D según el sólido seleccionado.
+
+---
+
+### Prompt Optimizado para el Desarrollador WebAR
+
+Actúa como un desarrollador frontend experto en Realidad Aumentada Web (WebAR) y tecnologías inmersivas 3D. Necesito el código fuente completo, limpio y optimizado en un único archivo HTML para crear una aplicación educativa de Realidad Aumentada basada en el marcador predeterminado 'hiro'.
+
+#### Requisitos de Inyección y Estabilidad (Anti-Pantalla en Blanco):
+
+1. Utiliza exclusivamente las librerías A-Frame (v1.2.0) y AR.js (v3.4.5) desde CDNs públicos y estables.
+2. Agrega la librería de gestos de AR.js ('arjs-gestures') mediante un CDN confiable para habilitar la interacción táctil.
+3. Aplica reglas CSS estrictas (`html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background-color: transparent; }`) y configura `<a-scene>` con el atributo `embedded`, forzando dimensiones de `100vw` y `100vh` en posición absoluta. Esto es crítico para evitar que el canvas de la cámara colapse a 0 píxeles o quede oculto por el fondo del DOM.
+4. Desactiva las interfaces de depuración y VR (`vr-mode-ui="enabled: false"` y `debugUIEnabled: false`).
+
+#### Rigor Geométrico Educativo (SÓLIDOS ESCOLARES):
+
+Configura dentro del marcador cuatro sólidos clásicos respetando estrictamente sus propiedades matemáticas de educación básica para evitar deformaciones (asegura que el cubo no parezca un paralelepípedo por estiramiento de pantalla):
+
+* **Cubo:** un `a-box` con dimensiones idénticas en sus ejes. Un cubo recto con lados iguales que se mire como un cubo.
+* **Esfera:** un `a-sphere` con simetría radial perfecta.
+* **Cilindro circular recto:** un `a-cylinder` que mantenga el mismo radio en la base superior e inferior, con su eje perpendicular a las bases.
+* **Cono circular recto:** un `a-cone` con `radius-top="0"` para fijar el vértice alineado exactamente sobre el centro de su base circular.
+
+#### Representación Visual y Aristas:
+
+* Cada sólido debe tener un color llamativo y diferenciado.
+* Destaca las aristas duplicando matemáticamente cada figura de forma milimétricamente superior con un material en modo malla (`wireframe: true`) y líneas de contorno visibles de color contrastante.
+* Escala inicial de las figuras moderada o pequeña (aprox. `scale="0.4"`), centrada sobre el marcador.
+
+#### Anotaciones Virtuales Flotantes (UI Espacial):
+
+* Por cada sólido, debes incluir **etiquetas de texto flotantes interactivos en 3D** (anotaciones virtuales) que señalen y nombren explícitamente sus partes matemáticas clave:
+* **Cubo:** Vértice, Arista, Cara.
+* **Esfera:** Centro, Radio, Superficie Curva.
+* **Cilindro:** Base Superior, Altura, Superficie Lateral.
+* **Cono:** Vértice (Cúspide), Altura, Base, Generatriz.
+
+
+* Las anotaciones deben crearse utilizando componentes de texto nativos de A-Frame (`a-text` o `value`), con un fondo semitransparente o líneas indicadoras (`a-line`) que conecten físicamente el texto con la parte exacta del sólido que están describiendo.
+* Configura un componente de **billboarding** o aplica el atributo `look-at="[camera]"` en las anotaciones para que los textos giren automáticamente y miren siempre hacia la cámara del usuario, garantizando que sean legibles desde cualquier ángulo de rotación.
+
+#### Interactividad Táctil (Zoom y Rotación con las Manos):
+
+1. Integra el componente `gesture-detector` en la escena principal.
+2. Agrupa los cuatro sólidos (junto con sus respectivas anotaciones vinculadas) dentro de una entidad maestra con el componente `gesture-handler` configurado con límites seguros (por ejemplo, `minScale: 0.1; maxScale: 1.5`).
+3. El usuario debe poder hacer zoom (agrandar y achicar la figura y sus etiquetas) pellizcando la pantalla con dos dedos (pinch-to-zoom) y rotar el conjunto manualmente deslizando un dedo.
+
+#### Interfaz de Usuario (UI) con Scroll Responsivo:
+
+* Diseña un menú flotante en la pantalla superpuesto a la cámara usando un `z-index` muy alto.
+* Incluye botones interactivos para alternar de forma inmediata entre las figuras. Solo un sólido con sus correspondientes anotaciones debe ser visible a la vez.
+* El contenedor del menú debe ser horizontal y completamente responsive para móviles. Usa `overflow-x: auto`, `overflow-y: hidden` y `white-space: nowrap` para que, si en el futuro se añaden más sólidos, la interfaz habilite automáticamente un scroll táctil cómodo sin recortar los botones ni salirse de la pantalla.
+
+#### Lógica en JavaScript:
+
+* Desarrolla una función simple para alternar la propiedad `visible` (`true`/`false`) de las entidades 3D de los sólidos (y sus grupos de anotaciones) y actualizar el estado activo (clase `.active`) de los botones.
+* Cada vez que se cambie de sólido, restablece la escala de la entidad maestra a `1 1 1` para evitar que las manipulaciones de zoom de la figura anterior deformen el tamaño inicial de la nueva.
+* Incluye un disparador (`event listener`) de seguridad que fuerce la reproducción del video de la webcam tras una pequeña espera, evitando bloqueos por políticas de privacidad de navegadores móviles.
+
+Proporciona el código HTML, CSS y JavaScript unificado en un solo archivo, limpio y ampliamente comentado.
